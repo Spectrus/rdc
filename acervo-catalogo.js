@@ -28,6 +28,8 @@
     if (!section || !select) return;
     if (mode === originalMode && !isEditor()) mode = titleMode;
     observer?.disconnect();
+    // The withdrawn and retained Magdalena records share original code 377 and a PDF.
+    document.querySelectorAll('.document-card[data-cloud-id="2oAPvXtuEzfwCMxrzv2t"], .timeline-item-horizontal[data-cloud-id="2oAPvXtuEzfwCMxrzv2t"]').forEach(item => item.remove());
     const all = [...section.querySelectorAll('.document-card')];
     const identity = card => {
       if (card.dataset.cloudId) return 'cloud:' + card.dataset.cloudId;
@@ -84,6 +86,7 @@
     const alphabetical = [...cards].sort(byTitle);
     let next = 101;
     alphabetical.forEach(card => {
+      if (next === 180) next++; // Leave the withdrawn public number vacant.
       const code = cinema(card) ? 100 : next++;
       card.dataset.titleCode = String(code);
       const old = card.querySelector('.document-code');
