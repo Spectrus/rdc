@@ -42,6 +42,11 @@
         if (drive) return 'drive:' + drive[1];
         if (u.hostname === 'youtu.be') return 'youtube:' + u.pathname.slice(1);
         if (u.hostname.endsWith('youtube.com')) return 'youtube:' + (u.searchParams.get('v') || u.searchParams.get('list') || u.pathname);
+        // The three Orlando Baeta videos share a path and differ by part.
+        if (u.hostname === 'orlando-baeta-revisao.sampaiocastanheira.chatgpt.site' && u.pathname === '/api/video') {
+          const part = u.searchParams.get('part');
+          if (part) return u.origin + u.pathname + '?part=' + encodeURIComponent(part);
+        }
         return u.origin + decodeURIComponent(u.pathname);
       } catch (_) { return raw; }
     };
