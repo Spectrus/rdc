@@ -11565,6 +11565,8 @@ function openVideo(videoId, isProtected) {
           const y = parseYear(r.year);
           const t = normalize(r.title);
           if (!t || !y) return;
+          // Withdraw only the obsolete 1856 timeline entry; retain the distinct Vovô record.
+          if (y === 1856 && t === 'nosso avo francisco augusto') return;
           const key = `${t}|${y}`;
           const nextLink = String(r.link || '').trim();
           if (!pool.has(key)) {
