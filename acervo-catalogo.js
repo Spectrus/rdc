@@ -30,6 +30,19 @@
     observer?.disconnect();
     // The withdrawn and retained Magdalena records share original code 377 and a PDF.
     document.querySelectorAll('.document-card[data-cloud-id="2oAPvXtuEzfwCMxrzv2t"], .timeline-item-horizontal[data-cloud-id="2oAPvXtuEzfwCMxrzv2t"]').forEach(item => item.remove());
+    const fumecRecord = section.querySelector('.document-card[data-cloud-id="LFkyTuC2eyavnwU4xDLF"]');
+    const fumecPdf = '/pdfs/drive-1sYQmBExg_XsLPmRQkqMHX-7ktfPWHTla.pdf';
+    const fumecLink = fumecRecord?.querySelector('a.read-button')?.getAttribute('href');
+    if (fumecLink && window.bibliotecaPdfUrl(fumecLink) === fumecPdf) {
+      const staticFumec = Array.from(section.querySelectorAll('.document-card:not([data-cloud-id])')).find(card =>
+        original(card) === '349' && card.querySelector('a.read-button')?.getAttribute('href') === fumecPdf
+      );
+      if (staticFumec) {
+        // The legacy markup can nest the Paris card inside the static FUMEC card.
+        staticFumec.before(...staticFumec.querySelectorAll(':scope > .document-card'));
+        staticFumec.remove();
+      }
+    }
     const all = [...section.querySelectorAll('.document-card')];
     const identity = card => {
       if (card.dataset.cloudId) return 'cloud:' + card.dataset.cloudId;
